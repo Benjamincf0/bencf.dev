@@ -3,7 +3,9 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   place-items: stretch center;
   gap: 24px;
-  padding: 10px clamp(16px, 2vw, 32px);
+  width: var(--content-width);
+  margin-inline: auto;
+  padding: 10px 0;
   box-sizing: border-box;
 
   .projectCard {

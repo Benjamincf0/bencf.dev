@@ -210,7 +210,21 @@ export default function Hero() {
     <div id="hero">
       <div className="title">
         <h1>Hey I'm Ben</h1>
-        <h2>Take a look at my projects.</h2>
+        <p className="intro">
+          I'm a software engineering student at McGill, into machine learning and low-level systems.
+          Most recently I interned at Rogue Research, writing GLSL shaders and contributing camera
+          distortion and faster image capture to PyVista.
+        </p>
+        <div className="heroLinks">
+          <a className="heroLink primary" href="#projects-title">See my projects</a>
+          <a
+            className="heroLink"
+            href="https://raw.githubusercontent.com/Benjamincf0/Resume/main/Benjamin_Curis_Friedman.pdf"
+            target="_blank"
+          >
+            Resume
+          </a>
+        </div>
       </div>
       <div className="canvas_container">
         {showSplat && <canvas ref={canvasRef} id="myCanvas" />}

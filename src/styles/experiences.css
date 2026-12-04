@@ -10,8 +10,7 @@
 }
 
 .experienceCard {
-  width: 80%;
-  max-width: 1000px;
+  width: var(--content-width);
   border-radius: var(--radius);
   box-sizing: border-box;
   padding: 20px;
@@ -61,6 +60,16 @@
       font-variant-numeric: tabular-nums;
       text-align: right;
       font-size: 14px;
+
+      .location {
+        color: var(--text);
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .location:hover {
+        color: var(--accent);
+        text-decoration: underline;
+      }
 
       .date_range {
         margin-top: 5px;

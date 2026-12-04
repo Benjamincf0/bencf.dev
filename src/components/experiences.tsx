@@ -55,7 +55,7 @@ const experiences = [
   },
   {
     id: "1",
-    company: "iSmart AI lab @ McGill",
+    company: "iSmart AI lab",
     company_logo: "ismart.png",
     position: "AI Researcher Intern",
     location: {
@@ -83,9 +83,9 @@ export interface CardData {
   title: string;
   subtitle: string;
   logo: string;
-  location: { str: string; src: string };
+  location?: { str: string; src: string };
   start_month: string;
-  end_month: string;
+  end_month?: string; // leave out for a single date, e.g. a certification
   description: ReactNode[]; // one entry per bullet
 }
 
@@ -100,7 +100,7 @@ export function ExpandableCards({ id, cards }: { id: string; cards: CardData[] }
           title,
           subtitle,
           logo,
-          location: { str: loc_str, src: loc_src },
+          location,
           start_month,
           end_month,
           description,
@@ -108,17 +108,19 @@ export function ExpandableCards({ id, cards }: { id: string; cards: CardData[] }
           <li key={id} id={id}>
             <div className="experienceCard card" tabIndex={description.length ? 0 : undefined}>
               <div className="top">
-                <img src={"experience-logos/" + logo} />
+                <img src={"experience-logos/" + logo} alt="" />
                 <div className="titleDiv">
                   <h3 className="title">{title}</h3>
                   <h3 className="subTitle">{subtitle}</h3>
                 </div>
                 <div className="right">
-                  <a href={loc_src} className="location">
-                    {loc_str}
-                  </a>
+                  {location ? (
+                    <a href={location.src} className="location" target="_blank">
+                      {location.str}
+                    </a>
+                  ) : null}
                   <p className="date_range">
-                    {start_month} - {end_month}
+                    {end_month ? `${start_month} – ${end_month}` : start_month}
                   </p>
                 </div>
               </div>

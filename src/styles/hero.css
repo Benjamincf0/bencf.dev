@@ -35,6 +35,64 @@
   .title {
     flex: 1;
     z-index: 2;
+    text-align: left;
+    /* Same left edge as the sections below. */
+    padding-left: max(var(--gutter), (100% - 1080px) / 2);
+    padding-right: var(--gutter);
+    box-sizing: border-box;
+
+    h1 {
+      margin: 0 0 16px;
+    }
+
+    .intro {
+      max-width: 34em;
+      font-size: 19px;
+      line-height: 1.6;
+    }
+
+    .heroLinks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .heroLink {
+      padding: 9px 18px;
+      border-radius: var(--radius-small);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--text-h);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .heroLink:hover {
+      border-color: var(--accent-border);
+    }
+
+    .heroLink.primary {
+      background-color: var(--text-h);
+      border-color: var(--text-h);
+      color: #fff;
+    }
+
+    .heroLink.primary:hover {
+      background-color: #000;
+    }
+
+    @media (max-width: 1024px) {
+      .intro {
+        font-size: 17px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      padding-block: 48px 64px;
+    }
   }
 
   /* .infoTag { */

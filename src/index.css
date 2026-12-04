@@ -14,6 +14,10 @@
   --shadow: 0 3px 12px rgba(33, 29, 39, 0.06);
   --shadow-hover: 0 8px 24px rgba(33, 29, 39, 0.1);
 
+  /* Every section shares these edges so the page lines up top to bottom. */
+  --gutter: clamp(16px, 4vw, 32px);
+  --content-width: min(1080px, 100vw - 2 * var(--gutter));
+
   --text-body-size-small: 0.75rem;
   --base-text-weight-semibold: 600;
 
@@ -96,4 +100,10 @@ a {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
