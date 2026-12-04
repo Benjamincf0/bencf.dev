@@ -139,7 +139,9 @@ export function TechStack({ stack }: { stack: TechStackData[] }) {
               <use href={"/icons.svg#"+img_src}></use>
             </svg>
             <div className="grower">
-              <p>{name}</p>
+              <div className="growerInner">
+                <p>{name}</p>
+              </div>
             </div>
           </div>
         </li>

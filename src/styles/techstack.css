@@ -38,11 +38,18 @@
         height: 30px;
       }
     }
+    .growerInner {
+      /* The grid item has no padding of its own, so its minimum width is 0
+         and the 0fr -> 1fr animation can start from nothing (Chrome otherwise
+         holds the column at the padding width, then jumps). */
+      min-width: 0;
+      overflow: hidden;
+    }
     p {
       color: transparent;
-      overflow: hidden;
       white-space: nowrap; /* Keep text from wrapping during grow */
       font-size: 15px;
+      padding: 0 10px 0 5px;
     }
     .grower {
       display: grid;
@@ -58,7 +65,6 @@
     .grower {
       grid-template-columns: 1fr;
       p {
-        padding: 0 10px 0 5px;
         color: var(--text);
       }
     }
