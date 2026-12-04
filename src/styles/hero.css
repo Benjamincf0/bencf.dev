@@ -84,6 +84,12 @@
       background-color: #000;
     }
 
+    .streak {
+      margin-top: 20px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
     @media (max-width: 1024px) {
       .intro {
         font-size: 17px;
