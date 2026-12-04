@@ -73,7 +73,7 @@ const projects = [
   {
     name: "Miniasyncio",
     date: "June 2026",
-    tags: [ TagItems.PERSONAL_PROJECT],
+    tags: [ TagItems.PERSONAL_PROJECT, TagItems.NO_AI_CODE ],
     stack: [ TechItems.PYTHON ],
     gh_link: "https://github.com/Benjamincf0/learning/tree/main/asyncpy",
     description: (
