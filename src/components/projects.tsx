@@ -48,17 +48,6 @@ const projects = [
       "https://www.youtube.com/embed/bILXbqu0I_Q",
   },
   {
-    name: "Game of Life",
-    date: "December 2026",
-    tags: [ TagItems.SCHOOL_PROJECT ],
-    stack: [  ],
-    gh_link: "https://github.com/Benjamincf0/uni/tree/main/ecse324/lab4",
-    description: (
-      <>Implemented <strong>Conway's Game of Life</strong> entirely in <strong>ARM assembly</strong> for the DE1-SoC board, running it on the <strong>CPUlator</strong> simulator. Wrote my own <strong>VGA driver</strong> to draw pixels, lines, and the 16x12 grid by writing straight to the pixel buffer, and a <strong>PS/2 keyboard driver</strong> that polls the FIFO and ignores break codes. Move the cursor with WASD, toggle cells with space, and press n to step a generation. Each cell is a byte: the next state goes in <strong>bit 1</strong>, then a second pass shifts it down so every cell updates at once.</>
-    ),
-    visual_link: "./projects/game_of_life.mp4",
-  },
-  {
     name: "CPU",
     date: "August 2026",
     tags: [ TagItems.SCHOOL_PROJECT ],
@@ -69,30 +58,6 @@ const projects = [
     ),
     visual_link:
       "./projects/cpu.png",
-  },
-  {
-    name: "Miniasyncio",
-    date: "June 2026",
-    tags: [ TagItems.PERSONAL_PROJECT],
-    stack: [ TechItems.PYTHON ],
-    gh_link: "",
-    description: (
-      <>Designed and implemented an <strong>asynchronous python package</strong> inspired by Asyncio. Implemented my own <strong>coroutines</strong>, <strong>event loop</strong>, and tasks. Published my package on <strong>pypi.org</strong> for easy install via pip.</>
-    ),
-    visual_link:
-      "./projects/miniasyncio.png",
-  },
-  {
-    name: "Unfraudify",
-    date: "May 2026",
-    tags: [ TagItems.HACKATHON, TagItems.GROUP_PROJECT, TagItems.VIBE_CODING],
-    stack: [ TechItems.GMAPS, TechItems.CODEX, TechItems.REACT, TechItems.TYPESCRIPT ],
-    gh_link: "https://github.com/Benjamincf0/unfraud",
-    description: (
-      <>A fraud triage app built for the MCP Hacks challenge. Ingests a CSV of card transactions, scores every row for <strong>fraud risk</strong>, explains each alert in plain language. Gives a human reviewer a <strong>keyboard-driven queue</strong> to approve, dismiss, or escalate decisions.</>
-    ),
-    visual_link:
-      "https://www.youtube.com/embed/UJjLP23gBKk",
   },
   {
     name: "NeuralFlow",
@@ -106,15 +71,50 @@ const projects = [
     visual_link: "https://www.youtube.com/embed/4Dq92_spTPA",
   },
   {
-    name: "CheeseOps",
-    date: "May 2026",
-    tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT, TagItems.NO_AI_CODE ],
-    stack: [ TechItems.UMPLE, TechItems.JAVA ],
-    gh_link: "https://github.com/Benjamincf0/CheeseManager",
+    name: "Miniasyncio",
+    date: "June 2026",
+    tags: [ TagItems.PERSONAL_PROJECT],
+    stack: [ TechItems.PYTHON ],
+    gh_link: "https://github.com/Benjamincf0/learning/tree/main/asyncpy",
     description: (
-      <>Developed an application for a comté cheese distribution business following the <strong>MVC</strong> pattern in Java. Created an aesthetically pleasing user interface with <strong>JavaFX</strong> using reusable components. Collaborated with teammates to create a <strong>UML</strong> class diagram and state diagram using <strong>Umple</strong>.</>
+      <>Built my own mini <strong>asyncio</strong> from scratch to understand how <code>async</code>/<code>await</code> really works. Coroutines are just <strong>generators</strong> that yield control back to a single-threaded <strong>event loop</strong>, letting tasks take turns through <strong>cooperative multitasking</strong>. Published it on <a href="https://pypi.org/project/miniasyncio/" target="_blank"><strong>PyPI</strong></a>.</>
     ),
-    visual_link: "./projects/cheese_manager.png",
+    visual_link:
+      "./projects/miniasyncio.png",
+  },
+  {
+    name: "Game of Life",
+    date: "December 2026",
+    tags: [ TagItems.SCHOOL_PROJECT, TagItems.NO_AI_CODE ],
+    stack: [  ],
+    gh_link: "https://github.com/Benjamincf0/uni/tree/main/ecse324/lab4",
+    description: (
+      <>Implemented <strong>Conway's Game of Life</strong> entirely in <strong>ARM assembly</strong> for the DE1-SoC board, running it on the <strong>CPUlator</strong> simulator. Wrote my own <strong>VGA driver</strong> to draw pixels, lines, and the 16x12 grid by writing straight to the pixel buffer, and a <strong>PS/2 keyboard driver</strong> that polls the FIFO and ignores break codes. Move the cursor with WASD, toggle cells with space, and press n to step a generation. Each cell is a byte: the next state goes in <strong>bit 1</strong>, then a second pass shifts it down so every cell updates at once.</>
+    ),
+    visual_link: "./projects/game_of_life.mp4",
+  },
+  {
+    name: "RoboDelivery",
+    date: "November 2025",
+    tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT, TagItems.NO_AI_CODE ],
+    stack: [ TechItems.PYTHON , TechItems.RASPBERRY_PI ],
+    gh_link: "https://github.com/BagetTeam/bakers-pi-final",
+    description: (
+      <>A robot that <strong>delivers packages to rooms automatically</strong>! It <strong>traverses the map</strong>, looks through rooms without meetings (red pads) and finds the package landing pad (green pad) where the package is going to be delivered at. After a successful delivery, it returns back to the mail room (blue room), and celebrates. Cool sound effects added to the robot to give a nice ambiance when the robot is traveling and delivering packages, including a superb audio when it finishes its job.. ;)</>
+    ),
+    visual_link: "https://www.youtube.com/embed/plpx3dQ-prg",
+  },
+  {
+    name: "Unfraudify",
+    date: "May 2026",
+    tags: [ TagItems.HACKATHON, TagItems.GROUP_PROJECT, TagItems.VIBE_CODING],
+    stack: [ TechItems.GMAPS, TechItems.CODEX, TechItems.REACT, TechItems.TYPESCRIPT ],
+    gh_link: "https://github.com/Benjamincf0/unfraud",
+    description: (
+      <>A fraud triage app built for the MCP Hacks challenge. Ingests a CSV of card transactions, scores every row for <strong>fraud risk</strong>, explains each alert in plain language. Gives a human reviewer a <strong>keyboard-driven queue</strong> to approve, dismiss, or escalate decisions.</>
+    ),
+    visual_link:
+      "https://www.youtube.com/embed/UJjLP23gBKk",
   },
   {
     name: "WebChat",
@@ -139,26 +139,15 @@ const projects = [
     visual_link: "https://www.youtube.com/embed/jgfgDvXhVFg",
   },
   {
-    name: "RoboDelivery",
-    date: "November 2025",
-    tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT, TagItems.NO_AI_CODE ],
-    stack: [ TechItems.PYTHON , TechItems.RASPBERRY_PI ],
-    gh_link: "https://github.com/BagetTeam/bakers-pi-final",
-    description: (
-      <>A robot that <strong>delivers packages to rooms automatically</strong>! It <strong>traverses the map</strong>, looks through rooms without meetings (red pads) and finds the package landing pad (green pad) where the package is going to be delivered at. After a successful delivery, it returns back to the mail room (blue room), and celebrates. Cool sound effects added to the robot to give a nice ambiance when the robot is traveling and delivering packages, including a superb audio when it finishes its job.. ;)</>
-    ),
-    visual_link: "https://www.youtube.com/embed/plpx3dQ-prg",
-  },
-  {
-    name: "Biximap",
+    name: "CheeseOps",
     date: "May 2026",
-    tags: [ TagItems.PERSONAL_PROJECT ],
-    stack: [ TechItems.GMAPS, TechItems.PYTHON , TechItems.JUPYTER_LAB ],
-    gh_link: "https://github.com/Benjamincf0/learning",
+    tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT, TagItems.NO_AI_CODE ],
+    stack: [ TechItems.UMPLE, TechItems.JAVA ],
+    gh_link: "https://github.com/Benjamincf0/CheeseManager",
     description: (
-      <>I used bixi's <strong>open data</strong> in combination with the <strong>google maps routes api</strong> to guess the paths taken by bixi riders, and plot them into a nice <strong>heatmap</strong>. Take a look at the notebooks if you like :)</>
+      <>Developed an application for a comté cheese distribution business following the <strong>MVC</strong> pattern in Java. Created an aesthetically pleasing user interface with <strong>JavaFX</strong> using reusable components. Collaborated with teammates to create a <strong>UML</strong> class diagram and state diagram using <strong>Umple</strong>.</>
     ),
-    visual_link: "./projects/biximap.png",
+    visual_link: "./projects/cheese_manager.png",
   },
   {
     name: "Plushie Detector",
@@ -170,6 +159,17 @@ const projects = [
       <>Trained a <strong>YOLO</strong> model to detect different plushies by creating my own <strong>custom labelled dataset</strong> in <strong>label studio</strong>.</>
     ),
     visual_link: "./projects/example_segmentation.png",
+  },
+  {
+    name: "Biximap",
+    date: "May 2026",
+    tags: [ TagItems.PERSONAL_PROJECT ],
+    stack: [ TechItems.GMAPS, TechItems.PYTHON , TechItems.JUPYTER_LAB ],
+    gh_link: "https://github.com/Benjamincf0/learning",
+    description: (
+      <>I used bixi's <strong>open data</strong> in combination with the <strong>google maps routes api</strong> to guess the paths taken by bixi riders, and plot them into a nice <strong>heatmap</strong>. Take a look at the notebooks if you like :)</>
+    ),
+    visual_link: "./projects/biximap.png",
   },
 ];
 
