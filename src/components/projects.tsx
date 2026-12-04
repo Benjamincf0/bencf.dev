@@ -94,6 +94,16 @@ const projects = [
     visual_link: "./projects/game_of_life.mp4",
   },
   {
+    name: "FPV Drone",
+    date: "2026",
+    tags: [ TagItems.PERSONAL_PROJECT ],
+    stack: [],
+    description: (
+      <>Built an <strong>FPV drone</strong> from individual parts and learned to <strong>solder</strong> along the way, wiring up the <strong>flight controller</strong>, motors, receiver and <strong>transmitter</strong> myself. Then set it up and took it flying.</>
+    ),
+    visual_link: "https://www.youtube.com/embed/x-isBKYxIKo",
+  },
+  {
     name: "RoboDelivery",
     date: "November 2025",
     tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT, TagItems.NO_AI_CODE ],
@@ -243,15 +253,17 @@ function Projectcard({
           </div>
           <div className="projectTitle">
           <h3>{name}</h3>
-          <a className="github" href={gh_link} target="_blank">
-            <svg
-              href={gh_link}
-              role="presentation"
-              aria-hidden="true"
-            >
-              <use href="/icons.svg#github-icon"></use>
-            </svg>
-          </a>
+          {gh_link ? (
+            <a className="github" href={gh_link} target="_blank">
+              <svg
+                href={gh_link}
+                role="presentation"
+                aria-hidden="true"
+              >
+                <use href="/icons.svg#github-icon"></use>
+              </svg>
+            </a>
+          ) : null}
           </div>
         </div>
         <div className="mainContent">
