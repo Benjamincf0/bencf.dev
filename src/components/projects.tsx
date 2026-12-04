@@ -48,6 +48,17 @@ const projects = [
       "https://www.youtube.com/embed/bILXbqu0I_Q",
   },
   {
+    name: "Game of Life",
+    date: "December 2026",
+    tags: [ TagItems.SCHOOL_PROJECT ],
+    stack: [  ],
+    gh_link: "https://github.com/Benjamincf0/uni/tree/main/ecse324/lab4",
+    description: (
+      <>Implemented <strong>Conway's Game of Life</strong> entirely in <strong>ARM assembly</strong> for the DE1-SoC board, running it on the <strong>CPUlator</strong> simulator. Wrote my own <strong>VGA driver</strong> to draw pixels, lines, and the 16x12 grid by writing straight to the pixel buffer, and a <strong>PS/2 keyboard driver</strong> that polls the FIFO and ignores break codes. Move the cursor with WASD, toggle cells with space, and press n to step a generation. Each cell is a byte: the next state goes in <strong>bit 1</strong>, then a second pass shifts it down so every cell updates at once.</>
+    ),
+    visual_link: "./projects/game_of_life.mp4",
+  },
+  {
     name: "CPU",
     date: "August 2026",
     tags: [ TagItems.SCHOOL_PROJECT ],
@@ -217,6 +228,9 @@ function Projectcard({
         {visual_link.endsWith(".png")?(
         <img width="100%" src={visual_link}/>
         ):""}
+        {visual_link.endsWith(".mp4") ? (
+          <video src={visual_link} autoPlay loop muted playsInline />
+        ) : ""}
       </div>
       <div className="bottom">
         <div className="header">
