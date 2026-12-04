@@ -52,7 +52,7 @@ const projects = [
     date: "August 2026",
     tags: [ TagItems.SCHOOL_PROJECT ],
     stack: [  ],
-    gh_link: "https://github.com/Benjamincf0/uni",
+    gh_link: "https://github.com/Benjamincf0/uni/tree/main/ecse324/lab1",
     description: (
       <>Designed and implemented an <strong>ARM cpu</strong> using logic gates. Designed an <strong>ALU</strong>, register file, and a state machine to manage the 5 stage instructions. Implemented <strong>conditional branching</strong> operations, along with memory read/write. Tested the cpu by executing <strong>assembly instructions</strong> that performed multiplication.</>
     ),
