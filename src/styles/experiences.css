@@ -1,4 +1,4 @@
-#experiences {
+.expandableCards {
   display: flex;
   flex-direction: column;
   gap: 28px;

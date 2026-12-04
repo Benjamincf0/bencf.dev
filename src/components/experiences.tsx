@@ -3,6 +3,7 @@ import reactLogo from "#assets/react.svg";
 import typescriptLogo from "#assets/typescript-16-svgrepo-com.svg";
 import glslLogo from "#assets/glsl-svgrepo-com.svg";
 import downArrow from "#assets/down-arrow-5-svgrepo-com.svg";
+import type { ReactNode } from "react";
 import type { TechStackData } from "./techstack";
 // import locationIcon from "src/assets/locationIcon.svg";
 
@@ -14,7 +15,7 @@ interface ExperienceData {
   location: { str: string; src: string };
   start_month: string;
   end_month: string;
-  description: string;
+  description: ReactNode[];
   stack: Array<TechStackData>
 }
 const experiences = [
@@ -29,13 +30,14 @@ const experiences = [
     },
     start_month: "Jan. 2026",
     end_month: "Aug. 2026",
-    description: `• Rendered realistic optical distortion by writing custom vertex shader replacements for vtk in OpenGL.
-• Contributed to open source libraries (pyvista & vtk), improving rendering performance and code coverage.
-• Engineered a 3D robot emulator application using pyvista, enabling accurate surgery planning.
-• Refactored a brain surgery robot networking protocol to make it resilient to corrupt data packets.
-• Implemented robotic transcranial magnetic stimulation algorithms, setting a baseline for further research.
-• Developed unit tests for existing classes and methods to improve code coverage in Objective-C.
-• Implemented a vectorized SSIM image comparison algorithm for CI UITests using Apple’s vImage framework.                  `,
+    description: [
+      <>Contributed to Pyvista & VTK, improving rendering performance over <strong>50x</strong>, and bug fixes.</>,
+      <>Implemented <strong>GLSL vertex shaders</strong> for realistic optical distortion in real-time 3D scene rendering.</>,
+      <>Engineered a <strong>3D surgical robot emulator</strong>, enabling accurate visualization and simulation for surgery planning.</>,
+      <>Refactored a robot’s <strong>networking packet parser</strong> to safely handle bad data, improving communication reliability.</>,
+      <>Reimplemented 2 robotic brain-stimulation research papers using <strong>Bayesian optimization and BoTorch</strong>.</>,
+      <>Implemented the <strong>SSIM</strong> image comparison algorithm and improved unit-test coverage by <strong>∼20%</strong>.</>,
+    ],
     stack: [
       {
         name: "React",
@@ -55,17 +57,18 @@ const experiences = [
     id: "1",
     company: "iSmart AI lab @ McGill",
     company_logo: "ismart.png",
-    position: "Software Developer Intern",
+    position: "AI Researcher Intern",
     location: {
       str: "Montreal, QC",
       src: "https://maps.app.goo.gl/kj6KiMxP2A7ghNg39",
     },
     start_month: "May. 2025",
     end_month: "Dec. 2025",
-    description: `• Developed a video synchronization & compression library using FFmpeg and OpenCV to prepare for training.
-• Coded a data pre-processing pipeline to clean raw human vital signals for machine learning models.
-• Built and programmed a task labeling device using Arduino and C++ to split recording segments appropriately
-• Created a high quality multi-modal dataset of over 50 hours of recordings from dozens of study participants.`,
+    description: [
+      <>Developed a python video synchronization & compression library using FFmpeg and OpenCV, reducing raw dataset storage size by over <strong>60%</strong> while keeping frame-level sync accurate to <strong>&lt;10ms</strong>.</>,
+      <>Coded a <strong>data pre-processing</strong> pipeline in Python and Scipy to clean raw human vital signals with band-pass filters, increasing the signal-noise ratio and cutting manual review time for the research team.</>,
+      <>Built and programmed an embedded task labeling device using Arduino and C++, cutting recording segmentation time from hours to minutes per session across <strong>50+ hours</strong> of multi-modal study data.</>,
+    ],
     stack: [
       {
         name: "Python",
@@ -75,49 +78,88 @@ const experiences = [
   },
 ];
 
+export interface CardData {
+  id: string;
+  title: string;
+  subtitle: string;
+  logo: string;
+  location: { str: string; src: string };
+  start_month: string;
+  end_month: string;
+  description: ReactNode[]; // one entry per bullet
+}
+
+// Shared by the Experience and Education sections. A card with no
+// bullets has nothing to expand, so it isn't clickable.
+export function ExpandableCards({ id, cards }: { id: string; cards: CardData[] }) {
+  return (
+    <div id={id} className="expandableCards">
+      {cards.map(
+        ({
+          id,
+          title,
+          subtitle,
+          logo,
+          location: { str: loc_str, src: loc_src },
+          start_month,
+          end_month,
+          description,
+        }) => (
+          <li key={id} id={id}>
+            <div className="experienceCard card" tabIndex={description.length ? 0 : undefined}>
+              <div className="top">
+                <img src={"experience-logos/" + logo} />
+                <div className="titleDiv">
+                  <h3 className="title">{title}</h3>
+                  <h3 className="subTitle">{subtitle}</h3>
+                </div>
+                <div className="right">
+                  <a href={loc_src} className="location">
+                    {loc_str}
+                  </a>
+                  <p className="date_range">
+                    {start_month} - {end_month}
+                  </p>
+                </div>
+              </div>
+              {description.length ? (
+                <>
+                  <div className="bottom">
+                    <div className="grower">
+                      <p className="description">
+                        {description.map((bullet, i) => (
+                          <span key={i}>
+                            {i > 0 ? "\n" : ""}• {bullet}
+                          </span>
+                        ))}
+                      </p>
+                    </div>
+                  </div>
+                  <img className="expandButton" src={downArrow} />
+                </>
+              ) : null}
+            </div>
+          </li>
+        ),
+      )}
+    </div>
+  );
+}
+
 export default function Experiences() {
   return (
-    <>
-      <div id="experiences">
-        {experiences.map(
-          ({
-            id,
-            position,
-            company,
-            company_logo,
-            location: { str: loc_str, src: loc_src },
-            start_month,
-            end_month,
-            description,
-          }: ExperienceData) => (
-            <li key={id} id={id}>
-              <div className="experienceCard card" tabIndex={0}>
-                <div className="top">
-                  <img src={"experience-logos/" + company_logo} />
-                  <div className="titleDiv">
-                    <h3 className="title">{company}</h3>
-                    <h3 className="subTitle">{position}</h3>
-                  </div>
-                  <div className="right">
-                    <a href={loc_src} className="location">
-                      {loc_str}
-                    </a>
-                    <p className="date_range">
-                      {start_month} - {end_month}
-                    </p>
-                  </div>
-                </div>
-                <div className="bottom">
-                  <div className="grower">
-                    <p className="description">{description}</p>
-                  </div>
-                </div>
-                <img className="expandButton" src={downArrow} />
-              </div>
-            </li>
-          ),
-        )}
-      </div>
-    </>
+    <ExpandableCards
+      id="experiences"
+      cards={experiences.map((e: ExperienceData) => ({
+        id: "experience-" + e.id,
+        title: e.company,
+        subtitle: e.position,
+        logo: e.company_logo,
+        location: e.location,
+        start_month: e.start_month,
+        end_month: e.end_month,
+        description: e.description,
+      }))}
+    />
   );
 }

@@ -1,6 +1,7 @@
 import Navbar from "#components/navbar.tsx";
 import Hero from "#components/hero.tsx";
 import Experiences from "#components/experiences.tsx";
+import Education from "#components/education.tsx";
 import Projects from "#components/projects.tsx";
 import ContactForm from "#components/contactme.tsx";
 import Testimonials from "#components/testimonials.tsx"
@@ -19,9 +20,10 @@ function App() {
       <div className="ticks"></div>
 
       <section id="main">
-        {/* <h2><span className="hover-line">Education</span></h2> */}
         <h2><span className="hover-line">Experience</span></h2>
         <Experiences />
+        <h2><span className="hover-line">Education</span></h2>
+        <Education />
         <div className="ticks"></div>
         <h2><span className="hover-line">Projects</span></h2>
         <Projects />
