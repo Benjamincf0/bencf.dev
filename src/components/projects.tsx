@@ -99,7 +99,7 @@ const projects = [
     tags: [ TagItems.PERSONAL_PROJECT ],
     stack: [],
     description: (
-      <>Built an <strong>FPV drone</strong> from individual parts and learned to <strong>solder</strong> along the way, wiring up the <strong>flight controller</strong>, motors, receiver and <strong>transmitter</strong> myself. Then set it up and took it flying.</>
+      <>Built an <strong>FPV drone</strong> from individual parts and learned to <strong>solder</strong> along the way, wiring up the <strong>flight controller</strong>, motors, receiver and <strong>transmitter</strong> myself. Then configured it in <strong>Betaflight</strong> and took it flying.</>
     ),
     visual_link: "https://www.youtube.com/embed/x-isBKYxIKo",
   },
