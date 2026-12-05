@@ -9,6 +9,16 @@ import {
   giggleStrength,
 } from "../GaussianSplat.js";
 
+// The streak was 154 days on Dec. 4, 2026, so it started Jul. 4, 2026.
+// Counting from that date keeps it current without a Duolingo API.
+const DUOLINGO_STREAK_START = new Date(2026, 6, 4);
+
+function duolingoStreak() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return Math.round((today.getTime() - DUOLINGO_STREAK_START.getTime()) / 86_400_000) + 1;
+}
+
 export default function Hero() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererCleanup = useRef<Promise<void>>(Promise.resolve());
@@ -213,7 +223,8 @@ export default function Hero() {
         <p className="intro">
           I'm a software engineering student at McGill, into machine learning and low-level systems.
           Most recently I interned at Rogue Research, writing GLSL shaders and contributing camera
-          distortion and faster image capture to PyVista.
+          distortion and faster image capture to PyVista. Outside of code, I'm learning Chinese
+          ({duolingoStreak()} days straight on Duolingo).
         </p>
         <div className="heroLinks">
           <a className="heroLink primary" href="#projects-title">See my projects</a>
