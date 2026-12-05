@@ -12,11 +12,12 @@ import {
 // The streak was 154 days on Dec. 4, 2026, so it started Jul. 4, 2026.
 // Counting from that date keeps it current without a Duolingo API.
 const DUOLINGO_STREAK_START = new Date(2026, 6, 4);
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 function duolingoStreak() {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  return Math.round((today.getTime() - DUOLINGO_STREAK_START.getTime()) / 86_400_000) + 1;
+  return Math.round((today.getTime() - DUOLINGO_STREAK_START.getTime()) / MS_PER_DAY) + 1;
 }
 
 export default function Hero() {
