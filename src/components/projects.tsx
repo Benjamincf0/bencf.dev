@@ -104,6 +104,17 @@ const projects = [
     visual_link: "https://www.youtube.com/embed/x-isBKYxIKo",
   },
   {
+    name: "Tools4Fools",
+    date: "Fall 2026",
+    tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT ],
+    stack: [ TechItems.JAVA, TechItems.JAVASCRIPT ],
+    gh_link: "https://github.com/Benjamincf0/Tools4Fools",
+    description: (
+      <>A hardware store app for <strong>renting tools</strong> and signing up for <strong>workshops</strong>, built by a team of 6. Customers rent tools and earn loyalty rewards, employees inspect returned tools, and managers run the inventory. I worked across the <strong>Spring Boot</strong> + <strong>PostgreSQL</strong> backend and the <strong>Vue 3</strong> frontend, and on testing.</>
+    ),
+    visual_link: "./projects/tools4fools.png",
+  },
+  {
     name: "RoboDelivery",
     date: "November 2025",
     tags: [ TagItems.SCHOOL_PROJECT, TagItems.GROUP_PROJECT, TagItems.NO_AI_CODE ],
