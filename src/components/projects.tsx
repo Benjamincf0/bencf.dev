@@ -177,7 +177,7 @@ const projects = [
     stack: [ TechItems.PYTHON , TechItems.JUPYTER_LAB, TechItems.LABEL_STUDIO ],
     gh_link: "https://github.com/Benjamincf0/plushie_detector",
     description: (
-      <>Trained a <strong>YOLO</strong> model to detect different plushies by creating my own <strong>custom labelled dataset</strong> in <strong>label studio</strong>.</>
+      <>Fine-tuned a <strong>YOLOv8 segmentation</strong> model to recognize my plushies live on webcam. Built my own <strong>dataset</strong> from webcam frames labelled in <strong>Label Studio</strong>, and trained on my MacBook's GPU (<strong>MPS</strong>) to <strong>0.75 mAP50</strong>. Validation plateaued while training loss kept falling: it needs more data, not more epochs.</>
     ),
     visual_link: "./projects/example_segmentation.png",
   },
