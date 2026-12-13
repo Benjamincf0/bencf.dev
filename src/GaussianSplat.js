@@ -86,8 +86,8 @@ const _vector = /*@__PURE__*/ new Vector3();
 
 // export const splatTime = uniform(0);
 export const distortCenter = uniform(new Vector3(0, 0, 0)); // model space
-export const distortRadius = uniform(0.3);
-export const distortStrength = uniform(0.2);
+export const distortRadius = uniform(0.4);
+export const distortStrength = uniform(0.3);
 export const giggleCenter = uniform(new Vector3(0, 0, 0)); // model space
 export const giggleStrength = uniform(0);
 
