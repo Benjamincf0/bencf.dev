@@ -44,6 +44,31 @@ ul.testimonials {
       font-size: 16px;
       margin: 24px 0 0;
     }
+
+    .byline {
+      margin: 2px 0 0;
+      font-size: 14px;
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        color: var(--text-h);
+        font-weight: 500;
+        text-decoration: none;
+      }
+
+      a:hover {
+        color: var(--text-h);
+        text-decoration: underline;
+      }
+
+      svg {
+        width: 14px;
+        height: 14px;
+        color: #0a66c2;
+      }
+    }
   }
 }
 
